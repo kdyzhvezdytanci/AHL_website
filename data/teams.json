@@ -1,0 +1,13 @@
+{
+  "leagues": [
+    { "id": "ahl", "name": "AHL", "teams": [
+      { "id": "team-a", "name": "Team A" },
+      { "id": "team-b", "name": "Team B" },
+      { "id": "team-c", "name": "Team C" }
+    ]},
+    { "id": "nhl", "name": "NHL", "teams": [
+      { "id": "team-d", "name": "Team D" },
+      { "id": "team-e", "name": "Team E" }
+    ]}
+  ]
+}
