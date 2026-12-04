@@ -1,2 +1,4 @@
-data/ 
+data/ahl.sqlite 
+data/*.csv 
+data/*.parquet 
 scripts/
