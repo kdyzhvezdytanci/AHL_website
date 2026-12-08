@@ -73,3 +73,186 @@ tbody tr:hover { background: var(--soft); }
 .footer { padding-top: 20px; padding-bottom: 32px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
 
 @media (max-width: 520px) { nav { gap: 14px; font-size: .88rem; } .logo { font-size: .95rem; } }
+
+/* ==========================================
+   TRAPEZOID.BLOG NAVIGATION
+   ========================================== */
+
+.trapezoid-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #10283a;
+  color: white;
+  font-family: inherit;
+}
+
+.trapezoid-bar {
+  max-width: 1200px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+
+.trapezoid-logo {
+  color: white;
+  font-size: 24px;
+  font-weight: 850;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.trapezoid-logo span {
+  color: #81d7f5;
+}
+
+/* Menu button */
+
+.trapezoid-menu-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: transparent;
+  color: white;
+
+  border: 1px solid #678094;
+  border-radius: 0;
+
+  padding: 10px 14px;
+
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Expanded horizontal menu */
+
+.trapezoid-navigation {
+  width: 100%;
+  background: #18384d;
+  border-top: 1px solid #345266;
+
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+}
+
+.trapezoid-navigation-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 22px;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* Navigation groups */
+
+.trapezoid-nav-group h3 {
+  color: #a5c8db;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  margin: 0 0 14px;
+}
+
+.trapezoid-nav-group a,
+.trapezoid-coming {
+  display: block;
+  padding: 7px 0;
+  font-size: 13px;
+}
+
+.trapezoid-nav-group a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.trapezoid-nav-group a:hover {
+  color: #81d7f5;
+}
+
+.trapezoid-nav-group a.active {
+  color: #81d7f5;
+  font-weight: 700;
+}
+
+.trapezoid-coming {
+  color: #94aab9;
+}
+
+/* Team search */
+
+.trapezoid-team-search {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 22px 24px;
+}
+
+.trapezoid-team-search h3 {
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  color: #a5c8db;
+}
+
+.trapezoid-team-search input {
+  width: 100%;
+  max-width: 420px;
+
+  padding: 12px;
+  border: 1px solid #678094;
+  border-radius: 0;
+
+  background: #10283a;
+  color: white;
+}
+
+.trapezoid-search-results {
+  padding-top: 14px;
+}
+
+.trapezoid-search-results h4 {
+  font-size: 12px;
+  color: #a5c8db;
+}
+
+.trapezoid-search-results a {
+  display: block;
+  padding: 7px 0;
+  color: white;
+  text-decoration: none;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+  .trapezoid-bar {
+    height: 58px;
+    padding: 0 16px;
+  }
+
+  .trapezoid-logo {
+    font-size: 21px;
+  }
+
+  .trapezoid-navigation {
+    max-height: calc(100dvh - 58px);
+  }
+
+  .trapezoid-navigation-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    padding: 20px 16px;
+  }
+
+  .trapezoid-team-search {
+    padding: 10px 16px 24px;
+  }
+}
