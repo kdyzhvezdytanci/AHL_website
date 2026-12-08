@@ -1,12 +1,21 @@
 'use client';
+
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-export default function Header({ leagues }) {
+const LEAGUES = [
+  { id: 'nhl', name: 'NHL' },
+  { id: 'ahl', name: 'AHL' },
+  { id: 'echl', name: 'ECHL' },
+];
+
+export default function Header({ leagues = [] }) {
   const pathname = usePathname();
+
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
+
   const ref = useRef(null);
 
   useEffect(() => {
@@ -15,71 +24,130 @@ export default function Header({ leagues }) {
   }, [pathname]);
 
   useEffect(() => {
-    const onDown = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
-    document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
+    function handleClick(event) {
+      if (ref.current && !ref.current.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+
+    function handleKey(event) {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener('mousedown', handleClick);
+    document.addEventListener('keydown', handleKey);
+
     return () => {
-      document.removeEventListener('mousedown', onDown);
-      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', handleClick);
+      document.removeEventListener('keydown', handleKey);
     };
   }, []);
 
-  const needle = q.trim().toLowerCase();
-  const groups = leagues
-    .map((l) => ({ ...l, teams: l.teams.filter((t) => t.name.toLowerCase().includes(needle)) }))
-    .filter((l) => l.teams.length);
+  const search = q.trim().toLowerCase();
 
-  const cls = (prefix) => (pathname.startsWith(prefix) ? 'active' : '');
+  const filteredLeagues = leagues
+    .map((league) => ({
+      ...league,
+      teams: (league.teams || []).filter((team) =>
+        team.name.toLowerCase().includes(search)
+      ),
+    }))
+    .filter((league) => league.teams.length > 0);
+
+  const closeMenu = () => setOpen(false);
+
+  const NavigationLink = ({ href, children }) => (
+    <Link
+      href={href}
+      onClick={closeMenu}
+      className={pathname === href ? 'active' : ''}
+    >
+      {children}
+    </Link>
+  );
 
   return (
-    <header className="header" ref={ref}>
-      <div className="bar">
-        <Link href="/" className="logo">League<span>.</span></Link>
-        <nav>
-          <Link href="/articles" className={cls('/articles')}>Articles</Link>
-          <Link href="/standings" className={cls('/standings')}>Standings &amp; Stats</Link>
-          <button
-            type="button"
-            className={`teams-btn ${cls('/teams')}`}
-            aria-expanded={open}
-            aria-controls="teams-panel"
-            onClick={() => setOpen((o) => !o)}
-          >
-            Teams <span className={open ? 'caret up' : 'caret'}>▾</span>
-          </button>
-        </nav>
+    <header className="trapezoid-header" ref={ref}>
+
+      <div className="trapezoid-bar">
+
+        <Link
+          href="/"
+          className="trapezoid-logo"
+          onClick={closeMenu}
+        >
+          trapezoid<span>.blog</span>
+        </Link>
+
+        <button
+          type="button"
+          className="trapezoid-menu-button"
+          aria-expanded={open}
+          aria-controls="trapezoid-navigation"
+          onClick={() => setOpen(!open)}
+        >
+          <span>{open ? 'Close' : 'Menu'}</span>
+          <span aria-hidden="true">
+            {open ? '✕' : '☰'}
+          </span>
+        </button>
+
       </div>
 
       {open && (
-        <div id="teams-panel" className="panel">
-          <div className="panel-inner">
-            <input
-              type="search"
-              placeholder="Search teams…"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              autoFocus
-              aria-label="Search teams"
-            />
-            <div className="groups">
-              {groups.map((l) => (
-                <div key={l.id}>
-                  <h4>{l.name}</h4>
-                  <ul>
-                    {l.teams.map((t) => (
-                      <li key={t.id}>
-                        <Link href={`/teams/${l.id}/${t.id}`}>{t.name}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              {groups.length === 0 && <p className="muted">No team found.</p>}
+        <nav
+          id="trapezoid-navigation"
+          className="trapezoid-navigation"
+          aria-label="Main navigation"
+        >
+          <div className="trapezoid-navigation-inner">
+
+            <div className="trapezoid-nav-group">
+              <h3>GENERAL</h3>
+
+              <NavigationLink href="/">
+                Home
+              </NavigationLink>
+
+              <NavigationLink href="/articles">
+                Articles
+              </NavigationLink>
+
+              <span className="trapezoid-coming">
+                General hockey · Coming soon
+              </span>
             </div>
+
+            {LEAGUES.map((league) => (
+              <div
+                className="trapezoid-nav-group"
+                key={league.id}
+              >
+                <h3>{league.name}</h3>
+
+                <span className="trapezoid-coming">
+                  Overview · Coming soon
+                </span>
+
+                <NavigationLink
+                  href={`/standings/${league.id}`}
+                >
+                  Standings
+                </NavigationLink>
+
+                <span className="trapezoid-coming">
+                  Team stats · Coming soon
+                </span>
+
+                <span className="trapezoid-coming">
+                  Player stats · Coming soon
+                </span>
+
+              </div>
+            ))}
+
           </div>
-        </div>
-      )}
-    </header>
-  );
-}
+
+          <div className
